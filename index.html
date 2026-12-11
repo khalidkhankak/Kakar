@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kakar AI Trading</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: white;
+}
+
+header {
+    background: #101f35;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00e6a0;
+}
+
+header h1 {
+    color: #00e6a0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    background: #14243a;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h2 {
+    color: #00e6a0;
+    font-size: 28px;
+}
+
+.hero p {
+    margin-top: 12px;
+    color: #b8c7d9;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #14243a;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #263d56;
+}
+
+.card h3 {
+    color: #00e6a0;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.green {
+    color: #00e6a0;
+}
+
+.red {
+    color: #ff5263;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 4px 0 0;
+}
+
+.buy {
+    background: #00c98b;
+    color: #061b16;
+}
+
+.sell {
+    background: #ff5263;
+    color: white;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 7px;
+    border: 1px solid #456079;
+    background: #07111f;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101f35;
+    margin-top: 30px;
+    color: #9fb1c5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 KAKAR AI TRADING</h1>
+<p>Forex & Crypto Trading Dashboard</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#forex">Forex</a>
+<a href="#crypto">Crypto</a>
+<a href="#signals">AI Signals</a>
+<a href="#trade">Trading</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome To Kakar AI Trading</h2>
+<p>Your Forex and Cryptocurrency Trading Dashboard</p>
+<p>Smart Trading | Market Analysis | Trading Signals</p>
+</section>
+
+<div class="container">
+
+<h2 id="forex">💱 Forex Market</h2>
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>EUR / USD</h3>
+<p class="price">1.0850</p>
+<p class="green">Forex Pair</p>
+</div>
+
+<div class="card">
+<h3>GBP / USD</h3>
+<p class="price">1.2700</p>
+<p class="green">Forex Pair</p>
+</div>
+
+<div class="card">
+<h3>GOLD / USD</h3>
+<p class="price">Market Price</p>
+<p class="green">Gold Trading</p>
+</div>
+
+</div>
+
+<br><br>
+
+<h2 id="crypto">₿ Crypto Market</h2>
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>Bitcoin</h3>
+<p class="price">BTC / USD</p>
+<p class="green">Crypto Market</p>
+</div>
+
+<div class="card">
+<h3>Ethereum</h3>
+<p class="price">ETH / USD</p>
+<p class="green">Crypto Market</p>
+</div>
+
+<div class="card">
+<h3>Solana</h3>
+<p class="price">SOL / USD</p>
+<p class="green">Crypto Market</p>
+</div>
+
+</div>
+
+<br><br>
+
+<h2 id="signals">🤖 AI Trading Signals</h2>
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>Forex Signal</h3>
+<p>EUR/USD</p>
+<p class="green">DEMO SIGNAL</p>
+</div>
+
+<div class="card">
+<h3>Crypto Signal</h3>
+<p>BTC/USD</p>
+<p class="green">DEMO SIGNAL</p>
+</div>
+
+</div>
+
+<br><br>
+
+<h2 id="trade">📊 Demo Trading Panel</h2>
+<br>
+
+<div class="card">
+
+<h3>Place Demo Trade</h3>
+
+<label>Select Market</label>
+<select id="market">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>GOLD/USD</option>
+<option>BTC/USD</option>
+<option>ETH/USD</option>
+<option>SOL/USD</option>
+</select>
+
+<label>Investment Amount ($)</label>
+<input type="number" id="amount" placeholder="Enter Amount">
+
+<button class="buy" onclick="trade('BUY')">BUY</button>
+<button class="sell" onclick="trade('SELL')">SELL</button>
+
+<p id="result" style="margin-top:15px;">
+Demo Trading Ready
+</p>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Kakar AI Trading</p>
+<p>Forex & Crypto Trading Platform</p>
+<p>Educational Demo Only — No Real Trading</p>
+</footer>
+
+<script>
+function trade(type) {
+
+    let market = document.getElementById("market").value;
+    let amount = Number(document.getElementById("amount").value);
+
+    if (!amount || amount <= 0) {
+        document.getElementById("result").innerHTML =
+        "Please enter a valid amount.";
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+    "Demo " + type + " Order Created<br>" +
+    "Market: " + market + "<br>" +
+    "Amount: $" + amount;
+}
+</script>
+
+</body>
+  </html>
+  
